@@ -1,0 +1,50 @@
+
+<div class="container">
+  <div class="header">
+    <div class="left-rail">
+    <div>
+      <h1>{{ habit?.title }}</h1>
+      <div class="sub">
+        <small>Lets track your goal</small>
+      </div>
+    </div>
+     <div class="card month-view">
+    <div class="month-header">
+      <button class="nav" (click)="prevMonth()">◀</button>
+      <div class="month-title">{{ month + 1 }}/{{ year }}</div>
+      <button class="nav" (click)="nextMonth()">▶</button>
+    </div>
+
+    <div class="calendar-grid">
+      <div class="weekday" *ngFor="let wd of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']">{{wd}}</div>
+      <div class="day-cell"
+           *ngFor="let d of monthDays"
+           [class.today]="DateUtils.dayToString(d) === DateUtils.todayDayString()"
+           [class.completed]="isCompleted(d)"
+           (click)="toggleDay(d)"
+           (mousemove)="onHoverDay($event,d)"
+           (mouseleave)="onLeaveDay()"
+           tabindex="0"
+           role="button"
+          >
+        <div class="day-num">{{ d.getDate() }}</div>
+        <!-- <div class="day-note" *ngIf="getEntryFor(d)?.notes">{{ getEntryFor(d)?.notes }}</div> -->
+      </div>
+    </div>
+  </div>
+  </div>
+<div class="right-actions">
+      <div #streakCounter class="streak-card">
+        <div class="streak-num">{{ habit?.streak || 0 }}</div>
+        <div class="streak-label">Current Streak</div>
+        <div class="streak-sub">Longest: {{ habit?.longestStreak || '—' }}</div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" (click)="exportCSV()">Export CSV</button>
+        <button class="btn" [routerLink]="['/habits']">Back</button>
+      </div>
+    </div>
+  <!-- tooltip -->
+  <div class="tooltip-box" *ngIf="showTooltip" [style.left.px]="tooltipX" [style.top.px]="tooltipY" [innerHTML]="tooltipText"></div>
+</div>

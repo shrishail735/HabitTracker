@@ -1,0 +1,60 @@
+<div class="modal-backdrop" (click)="closeModal()"></div>
+
+<div class="modal-card">
+  <h2>Create New Habit</h2>
+
+  <!-- CATEGORY -->
+  <label>Category</label>
+  <select [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+    <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+    <option value="custom">➕ Add Custom Category</option>
+  </select>
+
+  <input
+    *ngIf="selectedCategory === 'custom'"
+    type="text"
+    placeholder="Custom Category Name"
+    [(ngModel)]="customCategory"
+  />
+
+  <!-- HABIT NAME -->
+  <label>Habit Name</label>
+  <select [(ngModel)]="selectedHabit">
+    <option *ngFor="let h of habitNames" [value]="h">{{ h }}</option>
+    <option value="custom">➕ Add Custom Habit</option>
+  </select>
+
+  <input
+    *ngIf="selectedHabit === 'custom'"
+    type="text"
+    placeholder="Custom Habit Name"
+    [(ngModel)]="customHabit"
+  />
+
+  <!-- FREQUENCY -->
+  <label>Frequency</label>
+  <div class="freq-box">
+    <button
+      [class.active]="frequency === 'daily'"
+      (click)="frequency = 'daily'"
+    >Daily</button>
+
+    <button
+      [class.active]="frequency === 'weekly'"
+      (click)="frequency = 'weekly'"
+    >Weekly</button>
+  </div>
+
+  <div *ngIf="frequency === 'weekly'" class="weekly-target">
+      <label>Weekly target (times per week)</label>
+      <input type="number" min="1" max="7" [(ngModel)]="weeklyTarget" />
+    </div>
+  
+  <p class="error">{{errorMessage}}</p>
+    
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button class="cancel" (click)="closeModal()">Cancel</button>
+    <button class="save" (click)="create()">Create</button>
+  </div>
+</div>

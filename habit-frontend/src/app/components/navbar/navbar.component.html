@@ -1,0 +1,26 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <span class="app-name">HabitTracker</span>
+  </div>
+
+
+  <div *ngIf="isLoggedIn" class="nav-right">
+    <div class="profile" (click)="toggleProfile()">
+      <span>{{ user?.name }}</span>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+  <div *ngIf="!isLoggedIn" class="nav-right">
+    <button class="login-btn" routerLink="{{getButtonLabel() === 'Register'?'/register':'/login'}}">{{getButtonLabel()}}</button>
+  </div>
+</nav>
+
+<!-- Profile dropdown
+<div class="profile-popup" *ngIf="showProfile">
+  <h3>{{ user?.name }}</h3>
+  <p>Total Habits: {{ insights.totalHabits }}</p>
+  <p>Active Streaks: {{ insights.totalStreak }}</p>
+  <p>Weekly Completion: {{ insights.weeklyCompletion }}%</p> 
+</div> -->

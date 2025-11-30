@@ -1,0 +1,16 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <form #f="ngForm" (ngSubmit)="submit(f.value)">
+    <h2>Welcome Back</h2>
+
+  <input name="email" ngModel placeholder="Email" required />
+  <input name="password" type="password" ngModel placeholder="Password" required />
+
+    <button class="auth-btn">Login</button>
+<p *ngIf="errorMessage" class="error">{{errorMessage}}</p>
+    <span class="auth-link" routerLink="/register">
+      Create an account
+    </span>
+    </form>
+  </div>
+</div>

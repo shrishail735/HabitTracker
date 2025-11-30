@@ -1,0 +1,46 @@
+<div class="habit-card">
+  <div class="habit-header">
+  <h3>{{ habit.title }}</h3>
+
+  <div *ngIf="habit.frequency === 'daily'" class="streak-box">
+    🔥 {{ habit.streak }} day streak
+  </div>
+  </div>
+
+  <div *ngIf="habit.frequency === 'weekly'" class="weekly-box">
+    <div class="target-row">
+      <!-- <span>Weekly target: {{ habit.weeklyTarget }}</span> -->
+      <span>Progress: {{ weeklyCount }} / {{ habit.weeklyTarget }}</span>
+    </div>
+
+    <div class="progress-bar">
+      <div class="fill" [style.width.%]="weeklyPercent"></div>
+    </div>
+
+    <div class="streak">
+      🔥 {{ habit.streak }} week streak
+    </div>
+  </div>
+
+   <div class="habit-actions">
+      <button 
+        class="complete-btn" 
+        [class.disabled]="isCompletedToday(habit)"
+        (click)="toggle(habit)"
+        [disabled]="isCompletedToday(habit)">
+        ✔ Complete
+      </button>
+
+      <button 
+        class="undo-btn"
+        [class.disabled]="!isCompletedToday(habit)"
+        [disabled]="!isCompletedToday(habit)"
+        (click)="toggle(habit)">
+        ⟲ Undo
+      </button>
+
+      <button class="open-btn" [routerLink]="['/habit', habit._id]">
+        Open
+      </button>
+    </div>
+</div>

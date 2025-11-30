@@ -1,0 +1,55 @@
+<!-- <div class="habits-container">
+  <div class="habits-header">
+<h2 class="title">Your Habits</h2>
+<button class="add-btn" (click)="openCreateModal()">+ Add Habit</button>
+</div>
+<div class="habit-list">
+  <ng-container *ngFor="let habit of habits">
+   <habit-card [habit]="habit" />
+  </ng-container>
+</div>
+
+<app-create-habit-modal
+  *ngIf="showModal"
+  (close)="closeCreateModal()"
+  (saved)="load()">
+</app-create-habit-modal>
+
+</div> -->
+
+
+<div class="habits-container">
+  <div class="habits-header">
+    <h2 class="title">Your Habits</h2>
+    <button class="add-btn" (click)="openCreateModal()">+ Add Habit</button>
+  </div>
+
+  <div class="habit-list">
+    <!-- Loading skeleton -->
+    <ng-container *ngIf="loading">
+      <div class="habit-card-skeleton" *ngFor="let i of [1,2,3]">
+        <div class="skeleton-line title"></div>
+        <div class="skeleton-line meta"></div>
+        <div class="skeleton-line actions"></div>
+      </div>
+    </ng-container>
+
+    <!-- Real habit cards -->
+    <ng-container *ngIf="!loading && habits?.length">
+      <ng-container *ngFor="let habit of habits">
+        <habit-card [habit]="habit"></habit-card>
+      </ng-container>
+    </ng-container>
+
+    <!-- Empty fallback -->
+    <div *ngIf="!loading && (!habits || habits.length === 0)" class="empty-fallback">
+      <p>No habits yet. Click "Add Habit" to create your first habit.</p>
+    </div>
+  </div>
+
+  <app-create-habit-modal
+    *ngIf="showModal"
+    (close)="closeCreateModal()"
+    (saved)="load()">
+  </app-create-habit-modal>
+</div>

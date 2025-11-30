@@ -1,0 +1,138 @@
+.container {
+  max-width: 1000px;
+  margin: 20px auto;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto;
+  color: #0b1220;
+}
+.left-rail {
+  width: 100%;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+.sub small {
+  color: #6b7280;
+}
+
+.card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: 12px;
+  box-shadow: 0 6px 24px rgba(12, 12, 18, 0.06);
+}
+
+.streak-card {
+  background: linear-gradient(135deg, #ecfccb, #bbf7d0);
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  width: 140px;
+}
+.streak-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: #065f46;
+}
+.streak-label {
+  font-size: 12px;
+  color: #065f46;
+}
+.streak-sub {
+  font-size: 12px;
+  color: #065f46;
+  opacity: 0.9;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btn {
+  background: #0ea5a4;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.month-view .month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.month-title {
+  font-weight: 600;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+.weekday {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.day-cell {
+  min-height: 50px;
+  border-radius: 8px;
+  padding: 6px;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid #eef2ff;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.day-cell:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(96, 165, 250, 0.08);
+}
+
+.day-cell.today {
+  outline: 2px solid #60a5fa;
+}
+.day-cell.completed {
+  background: linear-gradient(135deg, #bbf7d0, #86efac);
+}
+
+.day-num {
+  font-size: 13px;
+  font-weight: 600;
+}
+.day-note {
+  font-size: 12px;
+  color: #374151;
+  margin-top: 6px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #f3f4f6;
+}
+
+.tooltip-box {
+  position: fixed;
+  pointer-events: none;
+  background: #111827;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.6);
+}
